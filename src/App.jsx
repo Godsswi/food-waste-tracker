@@ -1,7 +1,22 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
+import ProtectedRoute from './components/ProtectedRoute'
+import AuthPage from './pages/AuthPage'
+import FridgePage from './pages/FridgePage'
+
 export default function App() {
   return (
-    <h1 className="text-3xl font-bold text-green-600 p-6">
-      Food Waste Tracker работает!
-    </h1>
+    <Routes>
+      <Route path="/login" element={<AuthPage mode="login" />} />
+      <Route path="/register" element={<AuthPage mode="register" />} />
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <FridgePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
